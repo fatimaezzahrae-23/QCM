@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Viewport configuration for responsive design across mobile, tablet, and desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Développement Personnel — LE Primaire S3 (Pr. Fatima OUAHMI)</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean academic & modern legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind custom configuration for blush-pink, rose-gold, and pastel palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF8F9',
+              100: '#FCEEF2',
+              200: '#F9DCE4',
+              300: '#F4C2D0',
+              400: '#EA9CB3',
+              500: '#D97292',
+              600: '#BE5275',
+              700: '#9E3E5E',
+              800: '#7E324C',
+              900: '#642A3E',
+            },
+            rosegold: {
+              100: '#FDF2EE',
+              200: '#F8DFD6',
+              300: '#EBC2B2',
+              400: '#D89B84',
+              500: '#C07A60',
+              600: '#A15E46',
+              700: '#824935',
+            },
+            pastel: {
+              cream: '#FFFDFB',
+              sage: '#EDF7F2',
+              sageBorder: '#9FD4BC',
+              sageText: '#1F6E4E',
+              rose: '#FFF0F3',
+              roseBorder: '#F5B8C6',
+              roseText: '#A62649',
+              lavender: '#F6F2FC',
+              peach: '#FFF4EC',
+            }
+          },
+          boxShadow: {
+            'soft-rose': '0 10px 30px -10px rgba(190, 82, 117, 0.14), 0 4px 12px -4px rgba(192, 122, 96, 0.08)',
+            'card-hover': '0 12px 24px -8px rgba(190, 82, 117, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle background and scrollbar styling */
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(252, 238, 242, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(248, 223, 214, 0.7) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(246, 242, 252, 0.85) 0%, transparent 50%),
+        #FFF9FA;
+      min-height: 100vh;
+    }
+
+    /* Smooth transitions for interactive cards and pills */
+    .option-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .option-card:active {
+      transform: scale(0.992);
+    }
+
+    /* Custom subtle horizontal scroll for pill bar if needed */
+    .pills-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .pills-scroll::-webkit-scrollbar-track {
+      background: #FCEEF2;
+      border-radius: 999px;
+    }
+    .pills-scroll::-webkit-scrollbar-thumb {
+      background: #E5A9BC;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blush-200 selection:text-blush-900">
+
+  <!-- Top Academic & Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-blush-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Brand / Course Title -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blush-500 via-rosegold-500 to-rosegold-600 text-white flex items-center justify-center font-display font-bold text-lg shadow-md shrink-0">
+            DP
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blush-100 text-blush-700 border border-blush-200">
+                LE Primaire • S3
+              </span>
+              <span class="text-xs font-medium text-rosegold-600">
+                Pr. Fatima OUAHMI
+              </span>
+            </div>
+            <h1 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+              Développement Personnel — Plateforme QCM
+            </h1>
+          </div>
+        </div>
+
+        <!-- Series Navigation Bar + Reset Action -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <nav aria-label="Sélection des séries de QCM" class="inline-flex rounded-2xl bg-blush-100/90 p-1 border border-blush-200">
+            <button
+              id="btn-serie-1"
+              type="button"
+              onclick="switchSeries(1)"
+              class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>Série 1</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-blush-700">40 QCM</span>
+            </button>
+            <button
+              id="btn-serie-2"
+              type="button"
+              onclick="switchSeries(2)"
+              class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>Série 2</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-rosegold-700">20 QCM</span>
+            </button>
+          </nav>
+
+          <button
+            id="btn-reset"
+            type="button"
+            onclick="openResetModal()"
+            class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-blush-700 bg-white hover:bg-blush-50 border border-blush-200 shadow-xs transition cursor-pointer flex items-center gap-1.5"
+            title="Réinitialiser la série en cours"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blush-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Control & Progress Dashboard Card -->
+    <section aria-label="Paramètres du quiz et progression" class="bg-white/95 rounded-3xl border border-blush-200/90 shadow-soft-rose p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+
+        <!-- Series Info & Mode Toggle -->
+        <div class="space-y-3">
+          <div>
+            <h2 id="series-heading" class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              Série 1 : QCM Complet (40 questions)
+            </h2>
+            <p id="series-subtitle" class="text-sm text-slate-600 mt-0.5">
+              Couvre l’ensemble des 4 chapitres : Concept de soi &amp; estime de soi, Process Com &amp; AT, Bilan &amp; motivation, Prise de parole &amp; stress.
+            </p>
+          </div>
+
+          <!-- Mode Switcher: Entraînement vs Examen -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500 mr-1">Mode :</span>
+            <div class="inline-flex flex-wrap rounded-2xl bg-pastel-cream p-1 border border-rosegold-200 gap-1">
+              <button
+                id="mode-training"
+                type="button"
+                onclick="setMode('training')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+              >
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Mode Entraînement (correction immédiate)</span>
+              </button>
+              <button
+                id="mode-exam"
+                type="button"
+                onclick="setMode('exam')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+              >
+                <span class="w-2 h-2 rounded-full bg-rosegold-500"></span>
+                <span>Mode Examen (correction à la fin)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Score & Completion Stats -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 lg:w-[340px] shrink-0">
+          <div class="rounded-2xl bg-blush-50 border border-blush-200/80 p-3 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-blush-700">Répondu</div>
+            <div id="stat-answered" class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">0/40</div>
+          </div>
+          <div class="rounded-2xl bg-pastel-sage border border-pastel-sageBorder/70 p-3 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-pastel-sageText">Score</div>
+            <div id="stat-score" class="font-display text-lg sm:text-xl font-extrabold text-pastel-sageText mt-0.5">—</div>
+          </div>
+          <div class="rounded-2xl bg-rosegold-100 border border-rosegold-200 p-3 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-rosegold-700">Précision</div>
+            <div id="stat-percent" class="font-display text-lg sm:text-xl font-extrabold text-rosegold-700 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Progress Bar -->
+      <div class="mt-5 pt-4 border-t border-blush-100">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+          <span id="progress-label" class="font-medium text-slate-700">Progression : 0 sur 40 questions traitées</span>
+          <span id="progress-pct-text" class="font-bold text-blush-700">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-blush-100 overflow-hidden p-0.5 border border-blush-200/70">
+          <div
+            id="progress-bar-fill"
+            class="h-full rounded-full bg-gradient-to-r from-blush-500 via-rosegold-500 to-rosegold-400 transition-all duration-300 ease-out"
+            style="width: 0%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Question Jump Pills & Status Filter -->
+      <div class="mt-5 pt-4 border-t border-blush-100 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Navigation rapide par question
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button
+              id="filter-all"
+              type="button"
+              onclick="setFilter('all')"
+              class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer"
+            >
+              Toutes
+            </button>
+            <button
+              id="filter-unanswered"
+              type="button"
+              onclick="setFilter('unanswered')"
+              class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer"
+            >
+              Non répondues
+            </button>
+            <button
+              id="filter-incorrect"
+              type="button"
+              onclick="setFilter('incorrect')"
+              class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer"
+            >
+              À revoir
+            </button>
+          </div>
+        </div>
+
+        <div id="question-pills" class="flex items-center gap-1.5 overflow-x-auto pills-scroll pb-2">
+          <!-- Dynamically populated question jump pills -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Mode Submission Banner (Visible in Exam Mode) -->
+    <div id="exam-action-bar" class="hidden bg-gradient-to-r from-blush-100 via-rosegold-100 to-pastel-lavender rounded-3xl border border-blush-200 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white text-rosegold-600 border border-rosegold-200 flex items-center justify-center shrink-0 font-bold">
+            !
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-slate-900 text-sm sm:text-base">
+              Mode Examen actif — Correction à la soumission
+            </h3>
+            <p id="exam-status-text" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Vos réponses sont enregistrées sans affichage immédiat. Cliquez sur « Valider mon examen » pour consulter votre note et les explications détaillées.
+            </p>
+          </div>
+        </div>
+        <button
+          id="btn-submit-exam"
+          type="button"
+          onclick="submitExam()"
+          class="px-5 py-3 rounded-2xl bg-gradient-to-r from-blush-600 to-rosegold-600 hover:from-blush-700 hover:to-rosegold-700 text-white font-semibold text-sm shadow-md transition cursor-pointer shrink-0"
+        >
+          Valider mon examen
+        </button>
+      </div>
+    </div>
+
+    <!-- Results / Score Summary Card (Shown when exam submitted or when user clicks summary) -->
+    <section id="results-summary-card" aria-live="polite" class="hidden bg-white rounded-3xl border-2 border-blush-300 shadow-soft-rose p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2">
+          <span id="result-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blush-100 text-blush-700">
+            Résultat de la série
+          </span>
+          <h2 id="result-headline" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Votre score : 0 / 40
+          </h2>
+          <p id="result-message" class="text-sm sm:text-base text-slate-600 max-w-2xl">
+            Continuez vos révisions sur les chapitres du module Développement Personnel.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="reviewMistakesOnly()"
+            class="px-4 py-2.5 rounded-2xl bg-pastel-rose hover:bg-blush-100 text-pastel-roseText border border-pastel-roseBorder font-semibold text-sm transition cursor-pointer"
+          >
+            Filtrer les erreurs
+          </button>
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-4 py-2.5 rounded-2xl bg-blush-600 hover:bg-blush-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            Recommencer la série
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Breakdown Grid -->
+      <div id="chapter-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6 pt-6 border-t border-blush-100">
+        <!-- Populated dynamically per chapter -->
+      </div>
+    </section>
+
+    <!-- Single-Question Focus View & Previous / Next Controls -->
+    <section aria-label="Question active" class="space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <button
+          id="btn-prev-q"
+          type="button"
+          onclick="navigateQuestion(-1)"
+          class="px-4 py-2.5 rounded-2xl bg-white hover:bg-blush-50 text-slate-800 border border-blush-200 font-semibold text-sm shadow-xs transition cursor-pointer flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Précédente</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-toggle-view"
+            type="button"
+            onclick="toggleDisplayMode()"
+            class="px-3.5 py-2 rounded-xl bg-pastel-cream hover:bg-blush-50 text-blush-800 border border-blush-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Afficher toutes les questions
+          </button>
+        </div>
+
+        <button
+          id="btn-next-q"
+          type="button"
+          onclick="navigateQuestion(1)"
+          class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blush-500 to-rosegold-500 hover:from-blush-600 hover:to-rosegold-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>Suivante</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questions-container" class="space-y-5">
+        <!-- Question cards rendered here by JavaScript -->
+      </div>
+
+      <!-- Bottom Previous / Next Bar -->
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button
+          id="btn-prev-q-bottom"
+          type="button"
+          onclick="navigateQuestion(-1)"
+          class="px-4 py-2.5 rounded-2xl bg-white hover:bg-blush-50 text-slate-800 border border-blush-200 font-semibold text-sm shadow-xs transition cursor-pointer flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blush-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Question précédente</span>
+        </button>
+
+        <button
+          id="btn-next-q-bottom"
+          type="button"
+          onclick="navigateQuestion(1)"
+          class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blush-500 to-rosegold-500 hover:from-blush-600 hover:to-rosegold-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>Question suivante</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-14 border-t border-blush-200/80 bg-white/75 backdrop-blur-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <div>
+        <strong class="text-slate-800">Développement Personnel</strong> • Licence d’Éducation : Spécialité Enseignement Primaire (S3)
+      </div>
+      <div class="text-rosegold-700 font-medium">
+        Basé sur les cours de Pr. Fatima OUAHMI (Chapitres 1 à 4)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl border border-blush-200 shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center font-bold text-lg">
+          ↻
+        </div>
+        <h3 class="font-display text-lg font-bold text-slate-900">
+          Réinitialiser la série ?
+        </h3>
+      </div>
+      <p id="reset-modal-text" class="text-sm text-slate-600 leading-relaxed">
+        Toutes vos réponses sélectionnées pour cette série seront effacées et le score sera remis à zéro.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+        >
+          Annuler
+        </button>
+        <button
+          type="button"
+          onclick="confirmReset()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blush-600 hover:bg-blush-700 shadow-xs transition cursor-pointer"
+        >
+          Confirmer la réinitialisation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Banner for Notifications -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-lg border border-white/10">
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    /**
+     * Complete Quiz Dataset:
+     * - Series 1: 40 questions covering Chapitres 1, 2, 3 & 4 (Pr. Fatima OUAHMI)
+     * - Series 2: 20 questions covering Chapitres 1, 2, 3 & 4 (Pr. Fatima OUAHMI)
+     */
+    const QUIZ_DATA = {
+      1: {
+        title: "Série 1 : QCM Complet (40 questions)",
+        subtitle: "Évaluation complète sur les 4 chapitres : Prise de parole & stress, Concept de soi & estime de soi, Process Com & AT, Bilan & motivation.",
+        questions: [
+          {
+            id: 1,
+            chapter: "Chapitre 4 : Prise de parole en public",
+            question: "Selon le cours, sur quoi repose principalement l’aisance à l’oral ?",
+            options: [
+              "Uniquement sur un talent naturel et inné",
+              "Sur l’improvisation totale le jour de l’exposé",
+              "Sur la préparation, l’entraînement, l’analyse des expériences et l’acquisition de méthodes",
+              "Sur l’élimination complète de toute forme d’émotion"
+            ],
+            correct: 2,
+            explanation: "L’aisance à l’oral n’est pas uniquement un talent inné : elle se construit progressivement grâce à la préparation, aux répétitions, à l’analyse de ses expériences et à des méthodes simples."
+          },
+          {
+            id: 2,
+            chapter: "Chapitre 4 : Anxiété, stress et trac",
+            question: "Quelle est la caractéristique principale de l’anxiété par rapport au stress ?",
+            options: [
+              "C’est une réaction à une situation présente et réelle",
+              "C’est l’anticipation inquiète d’une menace ou d’un événement futur",
+              "C’est uniquement une réaction physique positive",
+              "Elle survient exclusivement devant un public"
+            ],
+            correct: 1,
+            explanation: "L’anxiété correspond à l’anticipation inquiète d’une menace ou d’un événement futur, tandis que le stress est une réaction à une situation présente exigeant une adaptation."
+          },
+          {
+            id: 3,
+            chapter: "Chapitre 4 : Anxiété, stress et trac",
+            question: "Comment définit-on le « trac » dans le chapitre 4 ?",
+            options: [
+              "Une maladie chronique liée à la prise de parole",
+              "Une appréhension associée à une prestation ou une exposition devant un public",
+              "Un manque total de préparation intellectuelle",
+              "Une réaction d’indifférence face à l’auditoire"
+            ],
+            correct: 1,
+            explanation: "Le trac est une forme particulière de stress ou d’anxiété liée à l’appréhension d’une prestation ou d’une exposition devant autrui (exposé, examen oral, entretien, etc.)."
+          },
+          {
+            id: 4,
+            chapter: "Chapitre 4 : Maîtriser son trac",
+            question: "Quel est l’objectif réel de la gestion du trac ?",
+            options: [
+              "Supprimer toute émotion avant de parler",
+              "Reconnaître l’émotion et la canaliser pour rester attentif et engagé",
+              "Parler le plus vite possible pour terminer l’exposé",
+              "Éviter tout contact visuel avec le public"
+            ],
+            correct: 1,
+            explanation: "Il ne s’agit pas de supprimer toute émotion, mais de la reconnaître et de la canaliser : une activation modérée aide à rester attentif et engagé."
+          },
+          {
+            id: 5,
+            chapter: "Chapitre 4 : Avant la prise de parole",
+            question: "Parmi ces actions, laquelle se fait AVANT la prise de parole pour maîtriser son trac ?",
+            options: [
+              "Respirer profondément en cours de phrase",
+              "Se représenter mentalement les étapes de l’intervention (visualisation)",
+              "Répartir son regard entre différentes zones de la salle",
+              "Desserrer les mains et relâcher les épaules"
+            ],
+            correct: 1,
+            explanation: "Avant la prise de parole, l’orateur s’organise, visualise mentalement les étapes de manière réaliste et s’entraîne à voix haute. La respiration, la posture et le regard s’appliquent pendant l’intervention."
+          },
+          {
+            id: 6,
+            chapter: "Chapitre 4 : Pendant la prise de parole",
+            question: "Que conseille le cours en cas de « trou de mémoire » (un blanc) pendant un exposé ?",
+            options: [
+              "S’excuser longuement auprès du jury",
+              "Accélérer le débit de parole pour combler le vide",
+              "Marquer une pause, consulter ses notes, reformuler l’idée précédente ou annoncer la suite",
+              "Lire intégralement ses diapositives"
+            ],
+            correct: 2,
+            explanation: "Si un blanc survient, une pause maîtrisée, la consultation des notes, la reformulation de l’idée précédente ou l’annonce de l’étape suivante paraissent plus naturelles qu’un discours précipité."
+          },
+          {
+            id: 7,
+            chapter: "Chapitre 4 : Supports visuels",
+            question: "Quelle est l’utilité principale d’un support visuel (diaporama) lors d’un exposé ?",
+            options: [
+              "Remplacer le discours de l’orateur",
+              "Contenir l’intégralité du texte rédigé pour ne rien oublier",
+              "Accompagner la parole, aider à suivre le raisonnement et repérer les notions clés",
+              "Impressionner le public par des animations complexes"
+            ],
+            correct: 2,
+            explanation: "Un support visuel accompagne la parole sans la remplacer : il aide l’auditoire à suivre le raisonnement, repérer les notions importantes et comprendre les données."
+          },
+          {
+            id: 8,
+            chapter: "Chapitre 4 : Supports visuels",
+            question: "Quelle règle faut-il respecter lors de la conception d’une diapositive ?",
+            options: [
+              "Mettre plusieurs idées principales par diapositive",
+              "Privilégier de longs paragraphes explicatifs",
+              "Donner un titre explicite et présenter une seule idée principale par diapositive",
+              "Se placer devant l’écran pour pointer les éléments"
+            ],
+            correct: 2,
+            explanation: "Chaque diapositive doit avoir un titre explicite, privilégier des mots-clés ou schémas plutôt que de longs paragraphes, et présenter une seule idée principale lorsque c’est possible."
+          },
+          {
+            id: 9,
+            chapter: "Chapitre 4 : Astuces de communication",
+            question: "Que signifie « divertir » dans les astuces pour améliorer sa communication orale ?",
+            options: [
+              "Transformer l’exposé en un spectacle humoristique",
+              "Éviter la monotonie par des exemples, des questions ou des situations concrètes",
+              "Raconter des anecdotes personnelles sans lien avec le sujet",
+              "Utiliser un langage familier pour détendre l’atmosphère"
+            ],
+            correct: 1,
+            explanation: "« Divertir » signifie éviter la monotonie et capter l’attention par des exemples, questions ou situations concrètes, sans transformer l’exposé en spectacle."
+          },
+          {
+            id: 10,
+            chapter: "Chapitre 4 : Astuces de communication",
+            question: "Comment l’orateur doit-il percevoir son auditoire pour réduire la peur du jugement ?",
+            options: [
+              "Comme un jury sévère prêt à sanctionner la moindre erreur",
+              "Comme un partenaire présent pour comprendre et apprendre",
+              "Comme un obstacle à surmonter rapidement",
+              "Comme un groupe passif qu’il faut ignorer"
+            ],
+            correct: 1,
+            explanation: "Considérer l’auditoire comme un partenaire présent pour comprendre et apprendre aide à remplacer la peur du jugement par une logique de partage."
+          },
+          {
+            id: 11,
+            chapter: "Chapitre 4 : Gestion du stress",
+            question: "Le stress est-il toujours négatif selon le cours ?",
+            options: [
+              "Oui, il nuit systématiquement aux performances",
+              "Non, une activation modérée soutient la motivation, l’attention et la mobilisation des ressources",
+              "Oui, car il déclenche toujours des troubles du sommeil",
+              "Non, uniquement lorsqu’il dure plusieurs mois"
+            ],
+            correct: 1,
+            explanation: "Une activation modérée peut soutenir la motivation, l’attention et l’action ; seul un stress intense, prolongé ou perçu comme incontrôlable nuit au bien-être et aux performances."
+          },
+          {
+            id: 12,
+            chapter: "Chapitre 4 : Manifestations du stress",
+            question: "Quelles sont les trois dimensions mobilisées par la réponse de stress ?",
+            options: [
+              "Sociale, financière et familiale",
+              "Physiologique, cognitive et émotionnelle",
+              "Verbale, paraverbale et non-verbale",
+              "Critique, adulte et nourricière"
+            ],
+            correct: 1,
+            explanation: "Le stress mobilise des dimensions physiologiques (rythme cardiaque, tension musculaire...), cognitives et émotionnelles face à une situation perçue comme exigeante."
+          },
+          {
+            id: 13,
+            chapter: "Chapitre 4 : Stratégies de gestion du stress",
+            question: "Parmi les stratégies de gestion du stress, en quoi consiste l’« auto-maintenance » ?",
+            options: [
+              "Travailler sans pause pour finir ses tâches en avance",
+              "Prendre soin de ses besoins fondamentaux (sommeil, alimentation, hydratation, pauses, activité physique)",
+              "Réorganiser uniquement son bureau et ses dossiers",
+              "Remplacer les pensées négatives par de l’auto-critique"
+            ],
+            correct: 1,
+            explanation: "L’auto-maintenance consiste à préserver ses ressources en prenant soin de ses besoins fondamentaux : sommeil régulier, alimentation, hydratation, pauses et activité physique."
+          },
+          {
+            id: 14,
+            chapter: "Chapitre 4 : Exercices de respiration",
+            question: "Quel est le rythme respiratoire recommandé pour la « réinitialisation express avant un examen » ?",
+            options: [
+              "Inspirer 5 secondes, expirer 5 secondes",
+              "Inspirer 4 secondes, expirer 4 secondes",
+              "Inspirer environ 3 secondes, expirer environ 5 secondes",
+              "Retenir sa respiration pendant 10 secondes"
+            ],
+            correct: 2,
+            explanation: "La réinitialisation express avant un examen propose d’inspirer doucement pendant environ 3 secondes et d’expirer confortablement pendant environ 5 secondes (jusqu’à 5 cycles)."
+          },
+          {
+            id: 15,
+            chapter: "Chapitre 4 : Exercices de respiration",
+            question: "Quel est l’objectif de la « respiration d’ancrage » ?",
+            options: [
+              "S’endormir rapidement avant une épreuve",
+              "Retrouver des repères corporels (pieds au sol) et se sentir davantage présent",
+              "Accélérer le rythme cardiaque pour se dynamiser",
+              "Mémoriser son plan par cœur"
+            ],
+            correct: 1,
+            explanation: "La respiration d’ancrage consiste à poser les pieds au sol, respirer naturellement et expirer lentement pour retrouver des repères corporels et se sentir plus présent."
+          },
+          {
+            id: 16,
+            chapter: "Chapitre 1 : Concept de soi & Estime de soi",
+            question: "Comment Delphine Martinot (1995) définit-elle l’estime de soi ?",
+            options: [
+              "La façon dont nous définissons nos caractéristiques physiques",
+              "Ce que les autres pensent réellement de nos compétences",
+              "Le jugement global que nous portons sur notre propre valeur (« quelle est ma valeur à mes propres yeux ? »)",
+              "L’ensemble de nos diplômes et réussites professionnelles"
+            ],
+            correct: 2,
+            explanation: "Selon Delphine Martinot (1995), l’estime de soi est le jugement global que nous portons sur notre propre valeur, répondant à « quelle est ma valeur à mes propres yeux ? »."
+          },
+          {
+            id: 17,
+            chapter: "Chapitre 1 : Concept de soi",
+            question: "Selon Carl Rogers, quelles sont les trois composantes du concept de soi ?",
+            options: [
+              "Le Ça, le Moi et le Surmoi",
+              "Le Parent, l’Adulte et l’Enfant",
+              "L’image de soi (soi réel), le soi idéal et l’estime de soi",
+              "La zone ouverte, la zone aveugle et la zone cachée"
+            ],
+            correct: 2,
+            explanation: "Carl Rogers distingue trois composantes du concept de soi : l’image de soi (soi réel), le soi idéal (ce que l’on aspire à être) et l’estime de soi (sentiment de valeur)."
+          },
+          {
+            id: 18,
+            chapter: "Chapitre 1 : Concept de soi",
+            question: "Que signifie la « congruence » chez Carl Rogers ?",
+            options: [
+              "L’adéquation entre le soi réel (image de soi) et le soi idéal",
+              "Le fait d’être toujours d’accord avec son entourage",
+              "La capacité à cacher ses défauts en public",
+              "La domination de l’estime des autres sur sa propre estime"
+            ],
+            correct: 0,
+            explanation: "La congruence désigne l’adéquation entre la perception de soi (soi réel) et le soi idéal, un élément essentiel au bien-être psychologique selon Rogers."
+          },
+          {
+            id: 19,
+            chapter: "Chapitre 1 : Fenêtre de Johari",
+            question: "À quoi correspond la « Zone 2 (Zone aveugle) » dans la fenêtre de Johari ?",
+            options: [
+              "Ce qui est connu de soi et connu des autres",
+              "Ce qui est connu des autres mais inconnu de soi",
+              "Ce qui est connu de soi mais volontairement caché aux autres",
+              "Ce qui est inconnu de soi et inconnu des autres"
+            ],
+            correct: 1,
+            explanation: "La zone aveugle (Soi aveugle) regroupe les comportements ou attitudes perçus par autrui mais dont l’individu lui-même n’a pas conscience."
+          },
+          {
+            id: 20,
+            chapter: "Chapitre 1 : Fenêtre de Johari",
+            question: "Quel est l’objectif principal de l’utilisation de la fenêtre de Johari dans un groupe ?",
+            options: [
+              "Agrandir la zone cachée pour se protéger",
+              "Augmenter la zone ouverte en diminuant les trois autres secteurs",
+              "Développer la zone inconnue",
+              "Supprimer tout retour d’information venant des autres"
+            ],
+            correct: 1,
+            explanation: "L’objectif est d’élargir la zone ouverte (« ce qui est connu de soi et des autres ») en réduisant progressivement les zones aveugle, cachée et inconnue."
+          },
+          {
+            id: 21,
+            chapter: "Chapitre 1 : Les 9 clés de l’estime de soi",
+            question: "Parmi les 9 clés de l’estime de soi, lesquelles appartiennent au domaine du « rapport à l’action » ?",
+            options: [
+              "Se connaître, s’accepter, être honnête avec soi-même",
+              "Agir, faire taire le critique intérieur, accepter l’échec",
+              "S’affirmer, développer son empathie, favoriser le soutien des pairs",
+              "Planifier, visualiser, s’auto-évaluer"
+            ],
+            correct: 1,
+            explanation: "Le domaine du rapport à l’action comprend : Agir, Faire taire le critique intérieur et Accepter l’échec."
+          },
+          {
+            id: 22,
+            chapter: "Chapitre 2 : Process Com",
+            question: "Qui a élaboré la Process Communication Model (PCM) au début des années 1980 ?",
+            options: [
+              "Eric Berne",
+              "Carl Rogers",
+              "Taibi Kahler",
+              "John Holland"
+            ],
+            correct: 2,
+            explanation: "La Process Com (PCM) a été imaginée au début des années 1980 par Taibi Kahler, psychologue issu du courant de l’analyse transactionnelle."
+          },
+          {
+            id: 23,
+            chapter: "Chapitre 2 : Types de personnalité Process Com",
+            question: "Quel type de personnalité en Process Com pense factuellement, et est naturellement organisé, logique et responsable ?",
+            options: [
+              "L’Analyseur",
+              "L’Imagineur",
+              "L’Énergiseur",
+              "Le Promoteur"
+            ],
+            correct: 0,
+            explanation: "L’Analyseur est le profil qui pense de manière factuelle et se montre naturellement organisé, logique et responsable."
+          },
+          {
+            id: 24,
+            chapter: "Chapitre 2 : Types de personnalité Process Com",
+            question: "Quel type de personnalité en Process Com se ressource grâce au calme et à la solitude, et est réfléchi et imaginatif ?",
+            options: [
+              "Le Persévérant",
+              "L’Énergiseur",
+              "L’Imagineur",
+              "L’Empathique"
+            ],
+            correct: 2,
+            explanation: "L’Imagineur se ressource dans le calme et la solitude, et présente un tempérament calme, réfléchi et imaginatif."
+          },
+          {
+            id: 25,
+            chapter: "Chapitre 2 : Types de personnalité Process Com",
+            question: "Quel type de personnalité juge et évalue les situations selon son système de valeurs, et se montre engagé et consciencieux ?",
+            options: [
+              "Le Promoteur",
+              "Le Persévérant",
+              "L’Analyseur",
+              "L’Imagineur"
+            ],
+            correct: 1,
+            explanation: "Le Persévérant juge et évalue les personnes et situations selon son système de valeurs, avec un fort engagement et une grande conscience professionnelle."
+          },
+          {
+            id: 26,
+            chapter: "Chapitre 2 : Analyse Transactionnelle",
+            question: "En Analyse Transactionnelle (Eric Berne), quel état du Moi représente le « domaine de l’appris » (règles, valeurs, figures d’autorité) ?",
+            options: [
+              "L’Adulte",
+              "L’Enfant Libre",
+              "Le Parent",
+              "L’Enfant Adapté"
+            ],
+            correct: 2,
+            explanation: "Le Parent correspond au domaine de l’appris (formé entre la naissance et 5 ans), issu de l’enregistrement des comportements, règles et valeurs des figures d’autorité."
+          },
+          {
+            id: 27,
+            chapter: "Chapitre 2 : États du Moi",
+            question: "Quelle phrase illustre le « Parent Aidant / Nourricier (PA) » ?",
+            options: [
+              "« Tu dois ranger tes affaires, ta chambre est toujours mal rangée. »",
+              "« Tu peux y arriver. Il faut juste fournir plus d’efforts. »",
+              "« Où, quand, comment ? C’est logique. »",
+              "« Je n’ai pas envie de faire mes devoirs ! »"
+            ],
+            correct: 1,
+            explanation: "Le Parent Aidant/Nourricier protège, réconforte, rassure et encourage (« Tu peux y arriver. Il faut juste fournir plus d’efforts »)."
+          },
+          {
+            id: 28,
+            chapter: "Chapitre 2 : États du Moi",
+            question: "Quelles sont les deux fonctions principales de l’état du Moi « Adulte » ?",
+            options: [
+              "Punir et récompenser",
+              "Agir spontanément et exprimer ses émotions",
+              "Confronter les informations du Parent/Enfant à la réalité et traiter les informations pour décider",
+              "Se soumettre aux règles et se rebeller contre l’autorité"
+            ],
+            correct: 2,
+            explanation: "L’Adulte (domaine de l’expérimenté, développé vers 18 mois) confronte les données du Parent et de l’Enfant à la réalité et traite les informations de l’environnement pour décider."
+          },
+          {
+            id: 29,
+            chapter: "Chapitre 2 : Reconnaître P, A ou E",
+            question: "Comment reconnaît-on un état du Moi « Enfant » sur le plan verbal ?",
+            options: [
+              "« Il faut que..., tu dois... »",
+              "« Où, quand, comment, c’est logique... »",
+              "« Je me sens, je veux, j’ai envie de... »",
+              "« Si vous refaites la même faute, je vous mets à la porte. »"
+            ],
+            correct: 2,
+            explanation: "L’état du Moi Enfant (domaine du ressenti) s’exprime verbalement par le vécu émotionnel et spontané : « je me sens, je veux, j’ai envie de... »."
+          },
+          {
+            id: 30,
+            chapter: "Chapitre 2 : Transactions",
+            question: "Qu’est-ce qu’une « transaction croisée » en Analyse Transactionnelle ?",
+            options: [
+              "L’état du Moi qui répond est exactement celui qui a été sollicité par l’émetteur",
+              "L’état du Moi qui répond n’est pas celui qui a été sollicité par l’émetteur",
+              "La communication se déroule sur deux niveaux : le dit et le non-dit",
+              "Un échange uniquement basé sur des gestes non verbaux"
+            ],
+            correct: 1,
+            explanation: "Dans une transaction croisée, l’état du Moi qui répond n’est pas celui qui a été sollicité, ce qui provoque souvent une rupture ou un blocage de la communication."
+          },
+          {
+            id: 31,
+            chapter: "Chapitre 2 : Transactions",
+            question: "Dans l’exemple : E : « Vous êtes toujours en retard dans le programme » (Parent → Enfant) / R : « En retard par rapport à quoi ? » (Adulte), de quelle transaction s’agit-il ?",
+            options: [
+              "Transaction parallèle",
+              "Transaction cachée",
+              "Transaction croisée",
+              "Transaction complémentaire"
+            ],
+            correct: 2,
+            explanation: "L’émetteur s’adresse à l’Enfant sur un ton Parent, mais le récepteur répond depuis l’Adulte pour demander des faits : c’est une transaction croisée."
+          },
+          {
+            id: 32,
+            chapter: "Chapitre 3 : Bilan personnel",
+            question: "Quels sont les 3 objectifs du bilan personnel (Chapitre 3) ?",
+            options: [
+              "Critiquer ses échecs, copier les autres, changer de métier",
+              "Faire le point sur soi, orienter son évolution, suivre son évolution",
+              "Rédiger un CV, passer un entretien, signer un contrat",
+              "Évaluer ses collègues, fixer des sanctions, mesurer le salaire"
+            ],
+            correct: 1,
+            explanation: "Les 3 objectifs du bilan personnel sont : faire le point sur soi, orienter son évolution et suivre son évolution grâce à un tableau de bord personnel."
+          },
+          {
+            id: 33,
+            chapter: "Chapitre 3 : Méthode SWOT",
+            question: "Dans la matrice SWOT, à quoi correspondent les « Menaces » (Threats) ?",
+            options: [
+              "Aux défauts et au manque d’expérience de la personne",
+              "Aux qualités et compétences personnelles",
+              "Aux facteurs externes défavorables (nombre de postes limité, évolution incertaine...)",
+              "Aux offres de stages et formations disponibles"
+            ],
+            correct: 2,
+            explanation: "En analyse SWOT, les Menaces (Threats) sont des facteurs externes défavorables (marché/postes limités, évolution incertaine, environnement difficile), contrairement aux Faiblesses qui sont internes."
+          },
+          {
+            id: 34,
+            chapter: "Chapitre 3 : Modèle RIASEC",
+            question: "Dans le modèle RIASEC de John Holland, quel profil correspond le mieux aux métiers de l’enseignement, du conseil et de la santé ?",
+            options: [
+              "Réaliste (R)",
+              "Investigateur (I)",
+              "Social (S)",
+              "Conventionnel (C)"
+            ],
+            correct: 2,
+            explanation: "Le type Social (S) regroupe des personnes empathiques et extraverties qui aiment aider les autres et travailler en équipe, attirées par l’enseignement, le conseil ou la santé."
+          },
+          {
+            id: 35,
+            chapter: "Chapitre 3 : Modèle RIASEC",
+            question: "Quel profil RIASEC caractérise les personnes organisées, méthodiques, qui aiment les environnements structurés et les règles précises ?",
+            options: [
+              "Conventionnel (C)",
+              "Artiste (A)",
+              "Entreprenant (E)",
+              "Réaliste (R)"
+            ],
+            correct: 0,
+            explanation: "Le type Conventionnel (C) correspond aux personnes organisées et méthodiques qui apprécient un cadre structuré et des règles claires."
+          },
+          {
+            id: 36,
+            chapter: "Chapitre 3 : Méthode SMART",
+            question: "Que signifie le « M » dans la méthode SMART pour fixer un objectif ?",
+            options: [
+              "Motivant",
+              "Maximal",
+              "Mesurable",
+              "Mental"
+            ],
+            correct: 2,
+            explanation: "SMART signifie Spécifique, Mesurable, Atteignable, Réaliste et Temporel. « Mesurable » implique de pouvoir quantifier les progrès avec des indicateurs clairs."
+          },
+          {
+            id: 37,
+            chapter: "Chapitre 3 : Fixer des objectifs",
+            question: "Quelle règle faut-il suivre lors de la formulation écrite d’un objectif ?",
+            options: [
+              "Poursuivre au moins 5 à 6 objectifs simultanément",
+              "Formuler l’objectif de façon négative (ce que l’on refuse)",
+              "Formuler l’objectif de façon positive et ne pas en poursuivre plus d’un ou deux à la fois",
+              "Garder l’objectif uniquement dans sa tête sans l’écrire"
+            ],
+            correct: 2,
+            explanation: "Le cours recommande de ne pas poursuivre plus d’un ou deux objectifs en même temps, de les formuler positivement et de les écrire / détailler."
+          },
+          {
+            id: 38,
+            chapter: "Chapitre 3 : Zones de motivation",
+            question: "Quels sont les deux pôles de la motivation selon le Chapitre 3 ?",
+            options: [
+              "Familial et professionnel",
+              "Matérialiste et psychologique",
+              "Conscient et inconscient",
+              "Intrinsèque et biologique"
+            ],
+            correct: 1,
+            explanation: "Le chapitre 3 distingue les deux pôles de la motivation : le pôle Matérialiste et le pôle Psychologique."
+          },
+          {
+            id: 39,
+            chapter: "Chapitre 3 : Zones de motivation",
+            question: "Parmi ces éléments, lequel appartient au pôle « Psychologique » de la motivation ?",
+            options: [
+              "L’argent",
+              "Les avantages en nature",
+              "L’estime de soi et la connaissance",
+              "Les biens matériels"
+            ],
+            correct: 2,
+            explanation: "Le pôle psychologique inclut la connaissance, la célébrité, l’estime de soi et l’estime des autres (tandis que l’argent, les biens matériels et les avantages relèvent du pôle matérialiste)."
+          },
+          {
+            id: 40,
+            chapter: "Chapitre 3 : Réagir positivement",
+            question: "Quelle attitude caractérise une « attitude mentale positive » face à un problème ?",
+            options: [
+              "Rejeter la responsabilité sur autrui",
+              "S’attaquer aux personnes plutôt qu’aux faits",
+              "Questionner pour comprendre, s’attaquer aux faits et affirmer sa responsabilité",
+              "Nier l’existence du problème"
+            ],
+            correct: 2,
+            explanation: "Une attitude mentale positive consiste à questionner pour comprendre, s’attaquer aux faits, affirmer sa responsabilité et faciliter la résolution du problème."
+          }
+        ]
+      },
+      2: {
+        title: "Série 2 : QCM Ciblé / Entraînement Rapide (20 questions)",
+        subtitle: "Format rapide de 20 questions ciblées pour consolider les notions clés des 4 chapitres.",
+        questions: [
+          {
+            id: 1,
+            chapter: "Chapitre 3 : Fixer des objectifs",
+            question: "Quelle est la différence entre un « rêve/souhait » et un « objectif » selon le cours ?",
+            options: [
+              "L’objectif est plus grand et plus abstrait que le rêve",
+              "L’objectif implique une action concrète, une planification et un engagement vers un résultat réalisable",
+              "Le rêve nécessite une date limite précise, contrairement à l’objectif",
+              "Il n’y a aucune différence entre les deux"
+            ],
+            correct: 1,
+            explanation: "Contrairement à un rêve ou un souhait, un objectif implique une action concrète, une planification et un engagement pour atteindre un résultat précis et réalisable."
+          },
+          {
+            id: 2,
+            chapter: "Chapitre 4 : Pendant la prise de parole",
+            question: "Lors d’un exposé, comment doit-on gérer le contact visuel avec l’auditoire ?",
+            options: [
+              "Fixer uniquement le professeur ou le président du jury",
+              "Regarder ses notes ou le plafond pour ne pas être déstabilisé",
+              "Répartir son regard entre différentes zones de l’auditoire sans fixer une seule personne",
+              "Fermer les yeux lors des passages difficiles"
+            ],
+            correct: 2,
+            explanation: "Il convient de répartir son regard entre différentes zones de l’auditoire sans fixer une seule personne."
+          },
+          {
+            id: 3,
+            chapter: "Chapitre 4 : Supports visuels",
+            question: "Que faut-il vérifier impérativement avant l’intervention concernant les supports visuels ?",
+            options: [
+              "Le fonctionnement du matériel, la lisibilité des diapositives et une copie de secours",
+              "Uniquement le nombre de couleurs utilisées",
+              "Que le texte soit écrit en taille 10 pour tout faire tenir",
+              "Que chaque diapositive contienne au moins trois graphiques"
+            ],
+            correct: 0,
+            explanation: "Avant l’intervention, il faut vérifier le fonctionnement du matériel, l’ouverture du fichier, la lisibilité et disposer d’une copie de secours ainsi que d’un plan B si la projection échoue."
+          },
+          {
+            id: 4,
+            chapter: "Chapitre 4 : Exercices de respiration",
+            question: "Quel exercice respiratoire utilise un rythme de 5 secondes à l’inspiration et 5 secondes à l’expiration ?",
+            options: [
+              "La réinitialisation express avant un examen",
+              "La respiration pour la concentration (rythme 5-5)",
+              "La respiration d’ancrage au sol",
+              "La respiration en apnée"
+            ],
+            correct: 1,
+            explanation: "La respiration pour la concentration (rythme 5-5) consiste à inspirer doucement ~5 secondes et expirer doucement ~5 secondes pour se recentrer."
+          },
+          {
+            id: 5,
+            chapter: "Chapitre 4 : Stress en communication",
+            question: "Dans la gestion du stress en communication tendue, quelle attitude adopter avant de réagir ?",
+            options: [
+              "Répondre immédiatement pour montrer son autorité",
+              "Identifier ses émotions, prendre un temps de pause et distinguer faits, interprétations et émotions",
+              "Couper la parole à l’interlocuteur mécontent",
+              "Ignorer les signes de tension chez autrui"
+            ],
+            correct: 1,
+            explanation: "En situation de communication tendue, il est recommandé d’identifier ses émotions, de marquer une pause, de respirer lentement et de distinguer faits, interprétations et émotions."
+          },
+          {
+            id: 6,
+            chapter: "Chapitre 1 : Fenêtre de Johari",
+            question: "Que recouvre la « Zone 3 (Zone cachée) » dans la fenêtre de Johari ?",
+            options: [
+              "Ce qui est connu de soi et des autres",
+              "Ce qui est inconnu de soi et des autres",
+              "Ce qui est connu de soi mais que l’individu ne veut pas partager avec les autres",
+              "Ce que les autres remarquent chez moi sans que je le sache"
+            ],
+            correct: 2,
+            explanation: "La zone cachée (Soi caché) correspond à ce que l’individu connaît de lui-même mais choisit de ne pas partager ou communiquer aux autres."
+          },
+          {
+            id: 7,
+            chapter: "Chapitre 1 : Les 9 clés de l’estime de soi",
+            question: "Quelle clé de l’estime de soi relève du « rapport aux autres » ?",
+            options: [
+              "S’accepter",
+              "Accepter l’échec",
+              "Développer son empathie",
+              "Se connaître"
+            ],
+            correct: 2,
+            explanation: "Le domaine du rapport aux autres regroupe : S’affirmer, Développer son empathie et Favoriser le principe du soutien des pairs."
+          },
+          {
+            id: 8,
+            chapter: "Chapitre 4 : Anxiété, stress et trac",
+            question: "Quelle est la principale différence entre le « Stress » et le « Trac » ?",
+            options: [
+              "Le stress est toujours positif alors que le trac est toujours négatif",
+              "Le stress est une réaction à toute situation présente exigeante, tandis que le trac est spécifiquement lié à une prestation devant un public",
+              "Le trac dure plusieurs années alors que le stress dure quelques secondes",
+              "Le stress ne provoque aucune réaction physique"
+            ],
+            correct: 1,
+            explanation: "Le stress est une réponse d’adaptation à une situation présente exigeante, alors que le trac est une appréhension liée à une prestation ou exposition devant un public."
+          },
+          {
+            id: 9,
+            chapter: "Chapitre 2 : Types de personnalité Process Com",
+            question: "En Process Com, quel profil est orienté vers l’action et les solutions immédiates, et se montre persuasif, charmeur et adaptable ?",
+            options: [
+              "L’Analyseur",
+              "L’Imagineur",
+              "Le Promoteur",
+              "Le Persévérant"
+            ],
+            correct: 2,
+            explanation: "Le Promoteur est orienté action et solution immédiate, et fait preuve d’adaptabilité, de persuasion et de charme pour atteindre ses objectifs."
+          },
+          {
+            id: 10,
+            chapter: "Chapitre 2 : Process Com",
+            question: "Que se passe-t-il en Process Com si l’on n’utilise pas le bon « canal de communication » avec son interlocuteur ?",
+            options: [
+              "On ouvre des « portes piégées » qui mènent au conflit ou à la passivité",
+              "L’interlocuteur change automatiquement de type de personnalité",
+              "La communication devient immédiatement plus fluide",
+              "Les besoins psychologiques sont instantanément satisfaits"
+            ],
+            correct: 0,
+            explanation: "Utiliser un canal inadapté ouvre des « portes piégées » qui mènent au conflit ou à la passivité."
+          },
+          {
+            id: 11,
+            chapter: "Chapitre 2 : États du Moi",
+            question: "À quel âge l’état du Moi « Adulte » commence-t-il à se développer selon Eric Berne ?",
+            options: [
+              "À la naissance",
+              "Vers 18 mois",
+              "À 5 ans",
+              "À l’adolescence"
+            ],
+            correct: 1,
+            explanation: "Selon le cours, l’état du Moi Adulte se développe vers 18 mois (alors que Parent et Enfant se forment entre la naissance et 5 ans)."
+          },
+          {
+            id: 12,
+            chapter: "Chapitre 2 : États du Moi",
+            question: "Quelles sont les deux sous-divisions de l’état du Moi « Enfant » ?",
+            options: [
+              "Enfant Critique et Enfant Nourricier",
+              "Enfant Libre (EL) et Enfant Adapté (EA)",
+              "Enfant Logique et Enfant Émotif",
+              "Enfant Réel et Enfant Idéal"
+            ],
+            correct: 1,
+            explanation: "L’état du Moi Enfant se décline en Enfant Libre (EL, spontanéité et intuition) et Enfant Adapté (EA, soumission ou rébellion)."
+          },
+          {
+            id: 13,
+            chapter: "Chapitre 2 : Transactions",
+            question: "Qu’est-ce qu’une « transaction cachée » en Analyse Transactionnelle ?",
+            options: [
+              "Une transaction où personne ne parle",
+              "Une transaction comportant deux niveaux : un niveau apparent (« le dit ») et un niveau sous-entendu (« le non-dit »)",
+              "Une transaction entre trois personnes dont une est absente",
+              "Une transaction complémentaire entre deux Adultes"
+            ],
+            correct: 1,
+            explanation: "Une transaction cachée opère sur deux niveaux : le niveau apparent (« le dit ») et le niveau sous-entendu (« le non-dit »)."
+          },
+          {
+            id: 14,
+            chapter: "Chapitre 3 : Bilan personnel",
+            question: "Dans le bilan personnel (Chapitre 3), où classe-t-on les « hard skills » et « soft skills » ?",
+            options: [
+              "Dans les freins",
+              "Dans les ressources",
+              "Dans les menaces externes",
+              "Dans les contraintes"
+            ],
+            correct: 1,
+            explanation: "Les compétences techniques (hard skills) et comportementales (soft skills) font partie des « Ressources » du bilan personnel."
+          },
+          {
+            id: 15,
+            chapter: "Chapitre 3 : Modèle RIASEC",
+            question: "Dans le modèle RIASEC, quel type correspond aux individus curieux et analytiques qui aiment résoudre des problèmes intellectuels par la logique et les mathématiques ?",
+            options: [
+              "Artiste (A)",
+              "Entreprenant (E)",
+              "Investigateur (I)",
+              "Social (S)"
+            ],
+            correct: 2,
+            explanation: "L’Investigateur (I) est curieux et analytique, attiré par la logique, les mathématiques, la science et l’analyse intellectuelle."
+          },
+          {
+            id: 16,
+            chapter: "Chapitre 3 : Méthode SMART",
+            question: "Que signifie le critère « Temporel (Time-bound) » d’un objectif SMART ?",
+            options: [
+              "L’objectif dépend de la météo",
+              "L’objectif doit être défini dans un délai précis avec une date limite pour éviter la procrastination",
+              "L’objectif doit changer toutes les heures",
+              "L’objectif ne concerne que le passé"
+            ],
+            correct: 1,
+            explanation: "Le critère Temporel fixe une échéance ou date limite précise afin d’éviter la procrastination et d’évaluer l’efficacité des actions."
+          },
+          {
+            id: 17,
+            chapter: "Chapitre 3 : Zones de motivation",
+            question: "Parmi les « 4 univers de la motivation », auquel appartiennent les études, le travail et la carrière ?",
+            options: [
+              "L’univers familial",
+              "L’univers personnel",
+              "L’univers d’activité",
+              "L’univers de sociabilité"
+            ],
+            correct: 2,
+            explanation: "L’univers d’activité regroupe les études, la formation, le travail, l’entreprise et la carrière."
+          },
+          {
+            id: 18,
+            chapter: "Chapitre 3 : Mécanismes de motivation",
+            question: "Quelles sont les 3 composantes du schéma « Comprendre comment on se motive » ?",
+            options: [
+              "Rêver, dormir, réussir",
+              "Se donner l’envie d’agir, se donner les moyens d’agir, auto-réguler son effort",
+              "Critiquer, comparer, abandonner",
+              "Observer, juger, sanctionner"
+            ],
+            correct: 1,
+            explanation: "Le triangle de motivation du cours relie : se donner l’ENVIE d’agir, se donner les MOYENS d’agir et auto-réguler son EFFORT."
+          },
+          {
+            id: 19,
+            chapter: "Chapitre 3 : Auto-motivation",
+            question: "Que signifie la règle d’auto-motivation appelée « La crédibilité maximale » ?",
+            options: [
+              "Ne jamais douter de soi devant un jury",
+              "Se fixer des objectifs à court terme atteignables, même dans le cadre d’un grand projet",
+              "Obtenir l’approbation de tous ses camarades",
+              "Éviter tout objectif difficile"
+            ],
+            correct: 1,
+            explanation: "La règle de crédibilité maximale consiste à se fixer des objectifs à court terme atteignables, même au sein d’un projet ambitieux, pour renforcer la confiance en soi."
+          },
+          {
+            id: 20,
+            chapter: "Chapitre 3 : Réagir positivement",
+            question: "Selon le cours, « être positif » face à une difficulté signifie :",
+            options: [
+              "Nier qu’il y a un problème et refuser ses émotions",
+              "Serrer les dents sans rien dire à personne",
+              "Reconnaître le problème, admettre ce que l’on éprouve et chercher la meilleure façon de le régler",
+              "Attribuer la faute aux circonstances extérieures"
+            ],
+            correct: 2,
+            explanation: "Être positif ne signifie ni nier le problème ni étouffer ses émotions, mais reconnaître le problème, admettre son ressenti et chercher comment le résoudre efficacement."
+          }
+        ]
+      }
+    };
+
+    // Application State
+    const state = {
+      currentSeries: 1,
+      mode: 'training', // 'training' (immediate feedback) | 'exam' (feedback after submission)
+      displayMode: 'single', // 'single' (one question focus with prev/next) | 'all' (full list)
+      filter: 'all', // 'all' | 'unanswered' | 'incorrect'
+      currentIndex: {
+        1: 0,
+        2: 0
+      },
+      answers: {
+        1: {}, // { [questionIndex]: optionIndex }
+        2: {}
+      },
+      examSubmitted: {
+        1: false,
+        2: false
+      }
+    };
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+    /**
+     * Helper: Determine if explanations/corrections should be shown for the current series
+     */
+    function isCorrectionVisible(seriesId) {
+      return state.mode === 'training' || state.examSubmitted[seriesId];
+    }
+
+    /**
+     * Switch between Série 1 (40 QCM) and Série 2 (20 QCM)
+     */
+    function switchSeries(seriesId) {
+      if (state.currentSeries === seriesId) return;
+      state.currentSeries = seriesId;
+      state.filter = 'all';
+      renderAll();
+      showToast(`Passage à la Série ${seriesId} (${QUIZ_DATA[seriesId].questions.length} questions)`);
+    }
+
+    /**
+     * Toggle between Training Mode and Exam Mode
+     */
+    function setMode(newMode) {
+      state.mode = newMode;
+      renderAll();
+      showToast(
+        newMode === 'training'
+          ? 'Mode Entraînement activé : correction immédiate après chaque choix.'
+          : 'Mode Examen activé : validez en fin de série pour voir la correction.'
+      );
+    }
+
+    /**
+     * Toggle between single question card view and all questions view
+     */
+    function toggleDisplayMode() {
+      state.displayMode = state.displayMode === 'single' ? 'all' : 'single';
+      renderQuestions();
+      updateViewToggleButton();
+    }
+
+    function updateViewToggleButton() {
+      const btn = document.getElementById('btn-toggle-view');
+      if (state.displayMode === 'single') {
+        btn.textContent = 'Afficher toutes les questions';
+      } else {
+        btn.textContent = 'Vue question par question';
+      }
+    }
+
+    /**
+     * Set status filter ('all', 'unanswered', 'incorrect')
+     */
+    function setFilter(filterType) {
+      state.filter = filterType;
+      const questions = QUIZ_DATA[state.currentSeries].questions;
+      const seriesAnswers = state.answers[state.currentSeries];
+
+      // Jump to first matching question if in single view
+      const matchingIndex = questions.findIndex((_, idx) => matchesFilter(idx, seriesAnswers));
+      if (matchingIndex !== -1) {
+        state.currentIndex[state.currentSeries] = matchingIndex;
+      }
+
+      renderFilterButtons();
+      renderPills();
+      renderQuestions();
+    }
+
+    function matchesFilter(qIdx, seriesAnswers) {
+      const selected = seriesAnswers[qIdx];
+      const question = QUIZ_DATA[state.currentSeries].questions[qIdx];
+
+      if (state.filter === 'unanswered') {
+        return selected === undefined;
+      }
+      if (state.filter === 'incorrect') {
+        if (!isCorrectionVisible(state.currentSeries)) {
+          return selected === undefined;
+        }
+        return selected !== undefined && selected !== question.correct;
+      }
+      return true;
+    }
+
+    /**
+     * Select an option for a given question index
+     */
+    function selectOption(qIdx, optIdx) {
+      const sId = state.currentSeries;
+      // In exam mode after submission, prevent accidental changes unless reset
+      if (state.mode === 'exam' && state.examSubmitted[sId]) {
+        showToast('Examen déjà validé. Utilisez « Réinitialiser » pour recommencer.');
+        return;
+      }
+
+      state.answers[sId][qIdx] = optIdx;
+      renderStatsAndProgress();
+      renderPills();
+      renderQuestions();
+      updateExamStatusText();
+    }
+
+    /**
+     * Navigate to previous or next question
+     */
+    function navigateQuestion(delta) {
+      const sId = state.currentSeries;
+      const total = QUIZ_DATA[sId].questions.length;
+      const nextIdx = state.currentIndex[sId] + delta;
+      if (nextIdx >= 0 && nextIdx < total) {
+        state.currentIndex[sId] = nextIdx;
+        renderPills();
+        renderQuestions();
+        updateNavButtons();
+      }
+    }
+
+    /**
+     * Jump directly to a question from the pill bar
+     */
+    function jumpToQuestion(qIdx) {
+      state.currentIndex[state.currentSeries] = qIdx;
+      if (state.displayMode === 'all') {
+        renderPills();
+        const el = document.getElementById(`question-card-${qIdx}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else {
+        renderPills();
+        renderQuestions();
+        updateNavButtons();
+      }
+    }
+
+    /**
+     * Submit exam in Exam Mode
+     */
+    function submitExam() {
+      const sId = state.currentSeries;
+      state.examSubmitted[sId] = true;
+      renderAll();
+      const summaryCard = document.getElementById('results-summary-card');
+      summaryCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Examen corrigé ! Consultez votre score et les explications.');
+    }
+
+    /**
+     * Filter to show incorrect answers after correction is visible
+     */
+    function reviewMistakesOnly() {
+      const sId = state.currentSeries;
+      if (!isCorrectionVisible(sId)) {
+        state.mode = 'training';
+      }
+      setFilter('incorrect');
+      document.getElementById('questions-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Reset Modal Controls
+     */
+    function openResetModal() {
+      const sId = state.currentSeries;
+      document.getElementById('reset-modal-text').textContent =
+        `Voulez-vous vraiment réinitialiser toutes vos réponses de la Série ${sId} (${QUIZ_DATA[sId].questions.length} questions) ?`;
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      const sId = state.currentSeries;
+      state.answers[sId] = {};
+      state.currentIndex[sId] = 0;
+      state.examSubmitted[sId] = false;
+      state.filter = 'all';
+      closeResetModal();
+      renderAll();
+      showToast(`Série ${sId} réinitialisée avec succès.`);
+    }
+
+    /**
+     * Compute current score & answered counts for active series
+     */
+    function computeMetrics(sId) {
+      const questions = QUIZ_DATA[sId].questions;
+      const userAnswers = state.answers[sId];
+      const total = questions.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      questions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        if (chosen !== undefined) {
+          answeredCount++;
+          if (chosen === q.correct) {
+            correctCount++;
+          }
+        }
+      });
+
+      const pctAnswered = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      const pctScore = answeredCount > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      return { total, answeredCount, correctCount, pctAnswered, pctScore };
+    }
+
+    /**
+     * Render Header Active States
+     */
+    function renderHeaderTabs() {
+      const btn1 = document.getElementById('btn-serie-1');
+      const btn2 = document.getElementById('btn-serie-2');
+
+      if (state.currentSeries === 1) {
+        btn1.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-blush-600 to-rosegold-600 text-white shadow-xs";
+        btn2.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 text-blush-800 hover:bg-white/60";
+      } else {
+        btn2.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-blush-600 to-rosegold-600 text-white shadow-xs";
+        btn1.className = "px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 text-blush-800 hover:bg-white/60";
+      }
+
+      const data = QUIZ_DATA[state.currentSeries];
+      document.getElementById('series-heading').textContent = data.title;
+      document.getElementById('series-subtitle').textContent = data.subtitle;
+    }
+
+    /**
+     * Render Mode Toggle Buttons & Exam Banner
+     */
+    function renderModeControls() {
+      const btnTraining = document.getElementById('mode-training');
+      const btnExam = document.getElementById('mode-exam');
+      const examBanner = document.getElementById('exam-action-bar');
+
+      if (state.mode === 'training') {
+        btnTraining.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 bg-blush-600 text-white shadow-xs";
+        btnExam.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 text-slate-700 hover:bg-blush-100";
+        examBanner.classList.add('hidden');
+      } else {
+        btnExam.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 bg-rosegold-600 text-white shadow-xs";
+        btnTraining.className = "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 text-slate-700 hover:bg-blush-100";
+        examBanner.classList.remove('hidden');
+        updateExamStatusText();
+      }
+    }
+
+    function updateExamStatusText() {
+      const sId = state.currentSeries;
+      const { answeredCount, total } = computeMetrics(sId);
+      const statusEl = document.getElementById('exam-status-text');
+      const submitBtn = document.getElementById('btn-submit-exam');
+
+      if (state.examSubmitted[sId]) {
+        statusEl.textContent = `Examen validé (${answeredCount}/${total} questions répondues). La correction détaillée est affichée ci-dessous.`;
+        submitBtn.textContent = 'Examen déjà corrigé';
+        submitBtn.classList.add('opacity-75');
+      } else {
+        statusEl.textContent = `Vous avez répondu à ${answeredCount} question(s) sur ${total}. Cliquez sur « Valider mon examen » quand vous êtes prêt.`;
+        submitBtn.textContent = 'Valider mon examen';
+        submitBtn.classList.remove('opacity-75');
+      }
+    }
+
+    /**
+     * Render Filter Buttons
+     */
+    function renderFilterButtons() {
+      const filters = ['all', 'unanswered', 'incorrect'];
+      filters.forEach((f) => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (state.filter === f) {
+          btn.className = "px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer bg-blush-600 text-white shadow-2xs";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer bg-blush-50 text-blush-700 hover:bg-blush-100 border border-blush-200/70";
+        }
+      });
+    }
+
+    /**
+     * Render Live Stats & Progress Bar
+     */
+    function renderStatsAndProgress() {
+      const sId = state.currentSeries;
+      const { total, answeredCount, correctCount, pctAnswered, pctScore } = computeMetrics(sId);
+      const showScore = isCorrectionVisible(sId);
+
+      document.getElementById('stat-answered').textContent = `${answeredCount}/${total}`;
+      document.getElementById('stat-score').textContent = showScore ? `${correctCount}/${total}` : '—';
+      document.getElementById('stat-percent').textContent = showScore ? `${pctScore}%` : `${pctAnswered}%`;
+
+      document.getElementById('progress-label').textContent =
+        `Progression : ${answeredCount} sur ${total} question(s) traitée(s)`;
+      document.getElementById('progress-pct-text').textContent = `${pctAnswered}%`;
+      document.getElementById('progress-bar-fill').style.width = `${pctAnswered}%`;
+    }
+
+    /**
+     * Render Question Navigation Pills
+     */
+    function renderPills() {
+      const sId = state.currentSeries;
+      const questions = QUIZ_DATA[sId].questions;
+      const userAnswers = state.answers[sId];
+      const activeIdx = state.currentIndex[sId];
+      const showCorr = isCorrectionVisible(sId);
+
+      const container = document.getElementById('question-pills');
+      container.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCurrent = idx === activeIdx;
+        const isFilteredOut = !matchesFilter(idx, userAnswers);
+
+        let pillClasses =
+          "w-8 h-8 rounded-xl text-xs font-bold flex items-center justify-center shrink-0 transition cursor-pointer border ";
+
+        if (isCurrent) {
+          pillClasses += "bg-gradient-to-br from-blush-600 to-rosegold-600 text-white border-blush-700 ring-2 ring-blush-200 scale-105";
+        } else if (chosen !== undefined && showCorr) {
+          if (chosen === q.correct) {
+            pillClasses += "bg-pastel-sage text-pastel-sageText border-pastel-sageBorder hover:opacity-90";
+          } else {
+            pillClasses += "bg-pastel-rose text-pastel-roseText border-pastel-roseBorder hover:opacity-90";
+          }
+        } else if (chosen !== undefined) {
+          pillClasses += "bg-rosegold-200/80 text-rosegold-800 border-rosegold-300 hover:bg-rosegold-200";
+        } else {
+          pillClasses += "bg-white text-slate-600 border-blush-200 hover:bg-blush-50";
+        }
+
+        if (isFilteredOut && !isCurrent) {
+          pillClasses += " opacity-35";
+        }
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = pillClasses;
+        pill.textContent = q.id;
+        pill.title = `Question ${q.id} — ${q.chapter}`;
+        pill.onclick = () => jumpToQuestion(idx);
+        container.appendChild(pill);
+      });
+    }
+
+    /**
+     * Render Summary Results Card (when exam is submitted or all questions completed in training)
+     */
+    function renderResultsSummary() {
+      const sId = state.currentSeries;
+      const card = document.getElementById('results-summary-card');
+      const questions = QUIZ_DATA[sId].questions;
+      const userAnswers = state.answers[sId];
+      const { total, answeredCount, correctCount, pctScore } = computeMetrics(sId);
+
+      const shouldShow = (state.mode === 'exam' && state.examSubmitted[sId]) ||
+                         (state.mode === 'training' && answeredCount === total && total > 0);
+
+      if (!shouldShow) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      card.classList.remove('hidden');
+      document.getElementById('result-headline').textContent =
+        `Votre score : ${correctCount} / ${total} (${pctScore}%)`;
+
+      let message = "Bon travail ! Poursuivez l’entraînement pour consolider les notions clés.";
+      let badgeText = "Évaluation terminée";
+      if (pctScore >= 85) {
+        badgeText = "Excellente maîtrise";
+        message = "Bravo ! Vous maîtrisez très bien les notions du chapitre et des modules de développement personnel.";
+      } else if (pctScore >= 65) {
+        badgeText = "Niveau satisfaisant";
+        message = "Très bonne base ! Relisez les explications des questions manquées pour viser l’excellence.";
+      } else {
+        badgeText = "À renforcer";
+        message = "Prenez le temps de revoir les fiches de cours correspondantes et refaites les questions à revoir.";
+      }
+
+      document.getElementById('result-badge').textContent = badgeText;
+      document.getElementById('result-message').textContent = message;
+
+      // Group performance by main chapter prefix
+      const chapterMap = {};
+      questions.forEach((q, idx) => {
+        const shortChap = q.chapter.split(':')[0].trim();
+        if (!chapterMap[shortChap]) {
+          chapterMap[shortChap] = { total: 0, correct: 0 };
+        }
+        chapterMap[shortChap].total++;
+        if (userAnswers[idx] === q.correct) {
+          chapterMap[shortChap].correct++;
+        }
+      });
+
+      const breakdownGrid = document.getElementById('chapter-breakdown');
+      breakdownGrid.innerHTML = '';
+      Object.entries(chapterMap).forEach(([chapName, stats]) => {
+        const div = document.createElement('div');
+        div.className = "rounded-2xl bg-blush-50/80 border border-blush-200/80 p-3.5";
+        div.innerHTML = `
+          <div class="text-xs font-bold text-blush-800">${chapName}</div>
+          <div class="font-display text-lg font-extrabold text-slate-900 mt-1">${stats.correct} / ${stats.total}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">bonnes réponses</div>
+        `;
+        breakdownGrid.appendChild(div);
+      });
+    }
+
+    /**
+     * Render Question Card(s)
+     */
+    function renderQuestions() {
+      const sId = state.currentSeries;
+      const questions = QUIZ_DATA[sId].questions;
+      const userAnswers = state.answers[sId];
+      const activeIdx = state.currentIndex[sId];
+      const showCorr = isCorrectionVisible(sId);
+
+      const container = document.getElementById('questions-container');
+      container.innerHTML = '';
+
+      const indicesToRender =
+        state.displayMode === 'all'
+          ? questions.map((_, idx) => idx).filter((idx) => matchesFilter(idx, userAnswers))
+          : [activeIdx];
+
+      if (indicesToRender.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-blush-200 p-8 text-center space-y-3 shadow-soft-rose">
+            <p class="font-display font-bold text-slate-900 text-lg">Aucune question ne correspond à ce filtre</p>
+            <p class="text-sm text-slate-600">Essayez de sélectionner « Toutes » pour afficher l’ensemble des questions.</p>
+            <button type="button" onclick="setFilter('all')" class="px-4 py-2 rounded-xl bg-blush-600 text-white text-sm font-semibold cursor-pointer">
+              Afficher toutes les questions
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      indicesToRender.forEach((qIdx) => {
+        const q = questions[qIdx];
+        const chosen = userAnswers[qIdx];
+        const hasChosen = chosen !== undefined;
+
+        const article = document.createElement('article');
+        article.id = `question-card-${qIdx}`;
+        article.className = "bg-white/95 rounded-3xl border border-blush-200/90 shadow-soft-rose p-5 sm:p-7 space-y-5";
+
+        // Question Header Metadata
+        let statusBadgeHtml = '';
+        if (hasChosen && showCorr) {
+          if (chosen === q.correct) {
+            statusBadgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-pastel-sage text-pastel-sageText border border-pastel-sageBorder">✓ Bonne réponse</span>`;
+          } else {
+            statusBadgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-pastel-rose text-pastel-roseText border border-pastel-roseBorder">✕ Réponse incorrecte</span>`;
+          }
+        } else if (hasChosen) {
+          statusBadgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rosegold-100 text-rosegold-700 border border-rosegold-200">Réponse enregistrée</span>`;
+        } else {
+          statusBadgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-blush-50 text-blush-700 border border-blush-200">À compléter</span>`;
+        }
+
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blush-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-blush-500 to-rosegold-500 text-white font-display font-extrabold text-xs sm:text-sm">
+                Question ${q.id} / ${questions.length}
+              </span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-xl bg-pastel-cream text-rosegold-700 border border-rosegold-200/80">
+                ${q.chapter}
+              </span>
+            </div>
+            ${statusBadgeHtml}
+          </div>
+        `;
+
+        // Question Stem
+        const stemHtml = `
+          <h3 class="font-display text-base sm:text-lg lg:text-xl font-bold text-slate-900 leading-snug">
+            ${q.question}
+          </h3>
+        `;
+
+        // Interactive Option Cards
+        const optionsHtml = q.options.map((optText, optIdx) => {
+          const isSelected = chosen === optIdx;
+          const isCorrectOption = q.correct === optIdx;
+
+          let cardStyle =
+            "option-card w-full text-left rounded-2xl border p-3.5 sm:p-4 flex items-start gap-3.5 cursor-pointer ";
+          let badgeStyle =
+            "w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border ";
+          let indicatorIcon = "";
+
+          if (hasChosen && showCorr) {
+            if (isCorrectOption) {
+              cardStyle += "bg-pastel-sage/85 border-pastel-sageBorder text-slate-900 ring-2 ring-pastel-sageBorder/60";
+              badgeStyle += "bg-emerald-600 text-white border-emerald-700";
+              indicatorIcon = `<span class="ml-auto text-xs font-bold text-pastel-sageText bg-white px-2 py-0.5 rounded-lg border border-pastel-sageBorder shrink-0">Correcte</span>`;
+            } else if (isSelected && !isCorrectOption) {
+              cardStyle += "bg-pastel-rose/90 border-pastel-roseBorder text-slate-900 ring-2 ring-pastel-roseBorder/60";
+              badgeStyle += "bg-rose-600 text-white border-rose-700";
+              indicatorIcon = `<span class="ml-auto text-xs font-bold text-pastel-roseText bg-white px-2 py-0.5 rounded-lg border border-pastel-roseBorder shrink-0">Votre choix</span>`;
+            } else {
+              cardStyle += "bg-slate-50/70 border-slate-200 text-slate-500 opacity-75";
+              badgeStyle += "bg-white text-slate-500 border-slate-300";
+            }
+          } else if (isSelected) {
+            cardStyle += "bg-blush-100/90 border-blush-500 text-slate-900 ring-2 ring-blush-300/70 shadow-xs";
+            badgeStyle += "bg-blush-600 text-white border-blush-700";
+            indicatorIcon = `<span class="ml-auto text-xs font-bold text-blush-700 bg-white px-2 py-0.5 rounded-lg border border-blush-200 shrink-0">Sélectionnée</span>`;
+          } else {
+            cardStyle += "bg-pastel-cream/70 hover:bg-blush-50/90 border-blush-200/80 hover:border-blush-400 text-slate-800 hover:shadow-card-hover";
+            badgeStyle += "bg-white text-blush-700 border-blush-300";
+          }
+
+          // Radio + Checkbox visual cue inside each option card
+          const checkVisual = `
+            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-1 transition ${
+              isSelected
+                ? (hasChosen && showCorr && !isCorrectOption
+                    ? 'bg-rose-600 border-rose-600 text-white'
+                    : 'bg-blush-600 border-blush-600 text-white')
+                : 'bg-white border-blush-300'
+            }">
+              ${isSelected ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+            </span>
+          `;
+
+          return `
+            <button
+              type="button"
+              onclick="selectOption(${qIdx}, ${optIdx})"
+              class="${cardStyle}"
+              aria-pressed="${isSelected}"
+            >
+              ${checkVisual}
+              <span class="${badgeStyle}">${OPTION_LETTERS[optIdx]}</span>
+              <span class="text-sm sm:text-base font-medium leading-relaxed flex-1">${optText}</span>
+              ${indicatorIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Explanation Box (Shown when hasChosen && showCorr)
+        let explanationHtml = '';
+        if (hasChosen && showCorr) {
+          const isRight = chosen === q.correct;
+          explanationHtml = `
+            <div class="rounded-2xl p-4 sm:p-5 border ${
+              isRight
+                ? 'bg-pastel-sage/60 border-pastel-sageBorder'
+                : 'bg-pastel-cream border-rosegold-300'
+            } space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider ${
+                  isRight ? 'text-pastel-sageText' : 'text-rosegold-700'
+                }">
+                  Explication • Réponse attendue : ${OPTION_LETTERS[q.correct]}
+                </span>
+                <span class="text-xs font-medium text-slate-500">${q.chapter}</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">
+                ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        article.innerHTML = `
+          ${headerHtml}
+          ${stemHtml}
+          <div class="space-y-2.5" role="radiogroup" aria-label="Choix pour la question ${q.id}">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        `;
+
+        container.appendChild(article);
+      });
+    }
+
+    /**
+     * Update Previous / Next button states
+     */
+    function updateNavButtons() {
+      const sId = state.currentSeries;
+      const total = QUIZ_DATA[sId].questions.length;
+      const idx = state.currentIndex[sId];
+
+      const isFirst = idx <= 0;
+      const isLast = idx >= total - 1;
+
+      ['btn-prev-q', 'btn-prev-q-bottom'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isFirst;
+      });
+
+      ['btn-next-q', 'btn-next-q-bottom'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isLast;
+      });
+    }
+
+    /**
+     * Show temporary toast notification
+     */
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Render entire UI cleanly
+     */
+    function renderAll() {
+      renderHeaderTabs();
+      renderModeControls();
+      renderFilterButtons();
+      renderStatsAndProgress();
+      renderPills();
+      renderResultsSummary();
+      renderQuestions();
+      updateNavButtons();
+      updateViewToggleButton();
+    }
+
+    // Initialize platform on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
